@@ -25,7 +25,7 @@ static partial class TestClassExtensions
 {
     private static ITestClass? instance;
 
-    private static ReadOnlySpan<byte> HotReloadHash => "839cf2c755bd926f41f87511ad9f6f1f"u8;
+    private static ReadOnlySpan<byte> HotReloadHash => "e4c3b0e2eb2d960ee1deff6c7d186eea"u8;
 
     public static ITestClass TestClass(this IPythonEnvironment env)
     {
@@ -120,16 +120,16 @@ file static class ThisModule
             """
 
             return (
-                'A'            # ASCII (1 byte)
-                '¢'            # U+00A2 (2 bytes)
-                'ह'            # U+0939 (3 bytes)
-                '𝄞'            # U+1D11E (4 bytes, musical symbol)
-                '🦋'           # U+1F98B (4 bytes, butterfly emoji)
-                '�'            # U+FFFD (replacement character)
-                '\u0301'       # U+0301 (combining acute accent)
-                'ñ'            # U+00F1 (precomposed accented letter)
-                '\u202E'       # U+202E (right-to-left override)
-                '🏳️‍🌈'           # Emoji sequence: white flag + ZWJ + rainbow
+                "A"  # ASCII (1 byte)
+                "¢"  # U+00A2 (2 bytes)
+                "ह"  # U+0939 (3 bytes)
+                "𝄞"  # U+1D11E (4 bytes, musical symbol)
+                "🦋"  # U+1F98B (4 bytes, butterfly emoji)
+                "�"  # U+FFFD (replacement character)
+                "\u0301"  # U+0301 (combining acute accent)
+                "ñ"  # U+00F1 (precomposed accented letter)
+                "\u202e"  # U+202E (right-to-left override)
+                "🏳️‍🌈"  # Emoji sequence: white flag + ZWJ + rainbow
             )
 
         """"u8;

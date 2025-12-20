@@ -25,7 +25,7 @@ static partial class TestClassExtensions
 {
     private static ITestClass? instance;
 
-    private static ReadOnlySpan<byte> HotReloadHash => "779689ac6274a20ded5c31cf5cf470fb"u8;
+    private static ReadOnlySpan<byte> HotReloadHash => "81b4f11e687c755ab60dbb9f25d15436"u8;
 
     public static ITestClass TestClass(this IPythonEnvironment env)
     {
@@ -449,7 +449,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_6</c>:
     /// <code><![CDATA[
-    /// def tuple_6(a: tuple[str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str]: ...
+    /// def tuple_6(
+    ///     a: tuple[str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string) Tuple6((string, string, string, string, string, string) a);
@@ -457,7 +459,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_7</c>:
     /// <code><![CDATA[
-    /// def tuple_7(a: tuple[str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str]: ...
+    /// def tuple_7(
+    ///     a: tuple[str, str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string) Tuple7((string, string, string, string, string, string, string) a);
@@ -465,7 +469,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_8</c>:
     /// <code><![CDATA[
-    /// def tuple_8(a: tuple[str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str]: ...
+    /// def tuple_8(
+    ///     a: tuple[str, str, str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string) Tuple8((string, string, string, string, string, string, string, string) a);
@@ -473,7 +479,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_9</c>:
     /// <code><![CDATA[
-    /// def tuple_9(a: tuple[str, str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str, str]: ...
+    /// def tuple_9(
+    ///     a: tuple[str, str, str, str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string, string) Tuple9((string, string, string, string, string, string, string, string, string) a);
@@ -481,7 +489,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_10</c>:
     /// <code><![CDATA[
-    /// def tuple_10(a: tuple[str, str, str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str, str, str]: ...
+    /// def tuple_10(
+    ///     a: tuple[str, str, str, str, str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string, string, string) Tuple10((string, string, string, string, string, string, string, string, string, string) a);
@@ -489,7 +499,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_11</c>:
     /// <code><![CDATA[
-    /// def tuple_11(a: tuple[str, str, str, str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str, str, str, str]: ...
+    /// def tuple_11(
+    ///     a: tuple[str, str, str, str, str, str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string, string, string, string) Tuple11((string, string, string, string, string, string, string, string, string, string, string) a);
@@ -497,7 +509,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_12</c>:
     /// <code><![CDATA[
-    /// def tuple_12(a: tuple[str, str, str, str, str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str]: ...
+    /// def tuple_12(
+    ///     a: tuple[str, str, str, str, str, str, str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string, string, string, string, string) Tuple12((string, string, string, string, string, string, string, string, string, string, string, string) a);
@@ -505,7 +519,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_13</c>:
     /// <code><![CDATA[
-    /// def tuple_13(a: tuple[str, str, str, str, str, str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str, str]: ...
+    /// def tuple_13(
+    ///     a: tuple[str, str, str, str, str, str, str, str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string, string, string, string, string, string) Tuple13((string, string, string, string, string, string, string, string, string, string, string, string, string) a);
@@ -513,7 +529,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_14</c>:
     /// <code><![CDATA[
-    /// def tuple_14(a: tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str]: ...
+    /// def tuple_14(
+    ///     a: tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string, string, string, string, string, string, string) Tuple14((string, string, string, string, string, string, string, string, string, string, string, string, string, string) a);
@@ -521,7 +539,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_15</c>:
     /// <code><![CDATA[
-    /// def tuple_15(a: tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str, str]: ...
+    /// def tuple_15(
+    ///     a: tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str, str],
+    /// ) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str, str]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string, string, string, string, string, string, string, string) Tuple15((string, string, string, string, string, string, string, string, string, string, string, string, string, string, string) a);
@@ -529,7 +549,13 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_16</c>:
     /// <code><![CDATA[
-    /// def tuple_16(a: tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str]: ...
+    /// def tuple_16(
+    ///     a: tuple[
+    ///         str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str
+    ///     ],
+    /// ) -> tuple[
+    ///     str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str
+    /// ]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string) Tuple16((string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string) a);
@@ -537,7 +563,29 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>tuple_17</c>:
     /// <code><![CDATA[
-    /// def tuple_17(a: tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str]) -> tuple[str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str]: ...
+    /// def tuple_17(
+    ///     a: tuple[
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///         str,
+    ///     ],
+    /// ) -> tuple[
+    ///     str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str, str
+    /// ]: ...
     /// ]]></code>
     /// </summary>
     (string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string) Tuple17((string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string) a);
@@ -545,7 +593,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>named_elements</c>:
     /// <code><![CDATA[
-    /// def named_elements(a: tuple[int, int, int]) -> tuple[Annotated[int, '@X'], Annotated[int, '@Y'], Annotated[int, '@Z']]: ...
+    /// def named_elements(
+    ///     a: tuple[int, int, int],
+    /// ) -> tuple[Annotated[int, "@X"], Annotated[int, "@Y"], Annotated[int, "@Z"]]: ...
     /// ]]></code>
     /// </summary>
     (long X, long Y, long Z) NamedElements((long, long, long) a);

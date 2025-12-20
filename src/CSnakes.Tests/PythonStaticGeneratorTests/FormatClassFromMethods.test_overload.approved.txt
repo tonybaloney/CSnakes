@@ -25,7 +25,7 @@ static partial class TestClassExtensions
 {
     private static ITestClass? instance;
 
-    private static ReadOnlySpan<byte> HotReloadHash => "50d4e1588d53cd8135e0a516426e8436"u8;
+    private static ReadOnlySpan<byte> HotReloadHash => "17135f288ee4a3c1cbe11cf0817fc6d4"u8;
 
     public static ITestClass TestClass(this IPythonEnvironment env)
     {
@@ -205,7 +205,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>test_same_types_but_different_defaults</c>:
     /// <code><![CDATA[
-    /// def test_same_types_but_different_defaults(future: None = None, /, *, depth: int = 1, limit: Optional[int] = None) -> None: ...
+    /// def test_same_types_but_different_defaults(
+    ///     future: None = None, /, *, depth: int = 1, limit: Optional[int] = None
+    /// ) -> None: ...
     /// ]]></code>
     /// </summary>
     void TestSameTypesButDifferentDefaults(PyObject? future = null, long depth = 1, long? limit = null);

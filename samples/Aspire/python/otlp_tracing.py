@@ -24,9 +24,7 @@ from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.trace import NonRecordingSpan, SpanContext, TraceFlags
 
 
-def configure_oltp_grpc_tracing(
-    endpoint: str = None
-) -> trace.Tracer:
+def configure_oltp_grpc_tracing(endpoint: str = None) -> trace.Tracer:
     # Configure Tracing
     traceProvider = TracerProvider()
     processor = BatchSpanProcessor(OTLPSpanExporter(endpoint=endpoint))
@@ -61,7 +59,7 @@ def get_span_context(trace_id: str = None, span_id: str = None):
         trace_id=int(trace_id, 16),
         span_id=int(span_id, 16),
         is_remote=True,
-        trace_flags=TraceFlags(0x01)
+        trace_flags=TraceFlags(0x01),
     )
     ctx = trace.set_span_in_context(NonRecordingSpan(span_context))
 

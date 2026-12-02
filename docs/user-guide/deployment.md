@@ -63,13 +63,13 @@ setup-python --python 3.12 --venv /app/my-venv --pip-requirements /src/requireme
 This dockerfile shows how to use `setup-python` to set up a Python environment in a Docker image along with a published .NET application:
 
 ```dockerfile
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS base
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["ExampleApp/ExampleApp.csproj", "ExampleApp/"]

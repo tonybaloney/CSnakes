@@ -13,8 +13,8 @@ namespace Profile;
 /// These benchmarks validate performance characteristics and compare Arm64 vs x64 behavior.
 /// </summary>
 [MemoryDiagnoser]
-[SimpleJob(RuntimeMoniker.Net80)]
-[SimpleJob(RuntimeMoniker.Net90)]
+[SimpleJob(RuntimeMoniker.Net10_0)]
+[Config(typeof(Net11JobConfig))]
 public class Arm64Benchmarks : BaseBenchmark
 {
     private IArm64Benchmarks? mod;
@@ -138,6 +138,16 @@ public class Arm64Benchmarks : BaseBenchmark
     }
 }
 
+// BenchmarkDotNet 0.15.8 has no .NET 11 RuntimeMoniker; built-in support is planned for 0.16.0:
+// - https://github.com/dotnet/BenchmarkDotNet/pull/2911
+// - https://github.com/dotnet/BenchmarkDotNet/issues/3017
+// TODO: Use the built-in .NET 11 RuntimeMoniker when upgrading to BenchmarkDotNet 0.16.0.
+public class Net11JobConfig : ManualConfig
+{
+    public Net11JobConfig() =>
+        AddJob(Job.Default.WithRuntime(CoreRuntime.CreateForNewVersion("net11.0", ".NET 11.0")));
+}
+
 /// <summary>
 /// Arm64-specific configuration for benchmarks
 /// </summary>
@@ -146,13 +156,13 @@ public class Arm64BenchmarkConfig : ManualConfig
     public Arm64BenchmarkConfig()
     {
         AddJob(Job.Default
-            .WithRuntime(CoreRuntime.Core80)
+            .WithRuntime(CoreRuntime.Core10_0)
             .WithPlatform(Platform.Arm64)
-            .WithId("NET8-Arm64"));
+            .WithId("NET10-Arm64"));
 
         AddJob(Job.Default
-            .WithRuntime(CoreRuntime.Core90)
+            .WithRuntime(CoreRuntime.CreateForNewVersion("net11.0", ".NET 11.0"))
             .WithPlatform(Platform.Arm64)
-            .WithId("NET9-Arm64"));
+            .WithId("NET11-Arm64"));
     }
 }

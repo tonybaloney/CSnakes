@@ -63,9 +63,8 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
-            8.0.x
-            9.0.x
             10.0.x
+            11.0.x
 
       - uses: actions/cache@v5
         name: Cache NuGet packages
@@ -138,9 +137,8 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
-            8.0.x
-            9.0.x
             10.0.x
+            11.0.x
 
       - uses: actions/cache@v5
         name: Cache NuGet packages
@@ -238,12 +236,8 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
-            8.0.x
-            9.0.x
             10.0.x
-
-      - name: Install Aspire workload
-        run: dotnet workload install aspire
+            11.0.x
 
       - name: Restore dependencies
         run: dotnet restore "${{ matrix.sample }}"

@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-#if NET9_0_OR_GREATER
 using System.Numerics.Tensors;
-#endif
 using CSnakes.Runtime.Python;
 
 namespace Integration.Tests;
@@ -60,8 +58,6 @@ public class BufferTests(PythonEnvironmentFixture fixture) : IntegrationTestBase
         protected override IPyBuffer GetBuffer(ITestBuffer module) => module.TestInt322dBuffer();
     }
 
-#if NET9_0_OR_GREATER
-
     public class TensorBufferUseAfterDisposalTests(PythonEnvironmentFixture fixture) :
         BufferUseAfterDisposalTestsBase(fixture)
     {
@@ -73,8 +69,6 @@ public class BufferTests(PythonEnvironmentFixture fixture) : IntegrationTestBase
 
         protected override IPyBuffer GetBuffer(ITestBuffer module) => module.TestNdim3dBuffer();
     }
-
-#endif
 
     [Fact]
     [Trait("requires", "numpy")]
@@ -512,7 +506,6 @@ public class BufferTests(PythonEnvironmentFixture fixture) : IntegrationTestBase
         Assert.Equal(75, result);
     }
 
-#if NET9_0_OR_GREATER
     [Fact]
     public void TestNDim3Tensor()
     {
@@ -533,11 +526,7 @@ public class BufferTests(PythonEnvironmentFixture fixture) : IntegrationTestBase
         var tensor = bufferObject.AsTensorSpan<float>();
         Assert.Equal(sizeof(int) * 3 * 4 * 5, bufferObject.Length);
 #pragma warning disable SYSLIB5001 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
-#if NET10_0_OR_GREATER
         var tmpTensor = Tensor.CreateFromShape<float>(tensor.Lengths);
-#else
-        var tmpTensor = Tensor.Create<float>(tensor.Lengths);
-#endif
         var shapeProduct = (long)TensorPrimitives.Product(tensor.Lengths);
         Assert.Equal(shapeProduct, tensor.FlattenedLength);
         var result = Tensor.Multiply(tensor, 255.0f, tmpTensor);
@@ -578,6 +567,4 @@ public class BufferTests(PythonEnvironmentFixture fixture) : IntegrationTestBase
         Assert.Equal(1, tensor[0, 0, 0, 0]);
         Assert.Equal(3, tensor[1, 2, 3, 4]);
     }
-
-#endif
 }

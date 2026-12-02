@@ -15,7 +15,7 @@ By default, CSnakes automatically finds `.py` and `.pyi` files in your project, 
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <!-- EnableDefaultPythonItems is true by default, no need to set it -->
   </PropertyGroup>
 </Project>
@@ -31,7 +31,7 @@ If you want full control over which files in your project are source generated, 
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <!-- Disable automatic detection -->
     <EnableDefaultPythonItems>false</EnableDefaultPythonItems>
   </PropertyGroup>
@@ -64,7 +64,7 @@ When embedding is disabled (the default), underscore-prefixed Python files disco
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <!-- use embedded sources -->
     <EmbedPythonSources>true</EmbedPythonSources>
   </PropertyGroup>

@@ -505,6 +505,24 @@ public class DiagnosticsService
 }
 ```
 
+### Logging Configuration Example
+
+To see detailed logs during pip package installation, configure logging in `appsettings.json`:
+
+```json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Debug"
+    }
+  }
+}
+```
+
+You can also use environment-specific configuration files, such as `appsettings.Development.json` or `appsettings.Production.json`. To reduce noise, configure individual logging categories, for example, `"Microsoft.AspNetCore": "Warning"`.
+
+For a complete example, see the [Aspire sample project](https://github.com/tonybaloney/CSnakes/tree/v1.2.1/samples/Aspire).
+
 ## Getting Help
 
 ### Check Logs First

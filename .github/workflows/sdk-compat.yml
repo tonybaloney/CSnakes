@@ -50,11 +50,9 @@ jobs:
     needs: pack
     strategy:
       matrix:
-        include:
-          - dotnet-version: "10.0.x"
-            target-framework: net10.0
-          - dotnet-version: "11.0.x"
-            target-framework: net11.0
+        dotnet-version:
+          - "10.0.x"
+          - "11.0.x"
       fail-fast: false
     runs-on: ubuntu-latest
 
@@ -78,7 +76,7 @@ jobs:
           echo '{"sdk":{"version": "${{ steps.setup-dotnet.outputs.dotnet-version }}"}}' > global.json
 
       - name: Build
-        run: dotnet build --tl:off -f ${{ matrix.target-framework }} -bl:${{ github.workspace }}/build.binlog
+        run: dotnet build --tl:off -bl:${{ github.workspace }}/build.binlog
         working-directory: .github/workflows/sdk-compat
 
       - name: Upload logs

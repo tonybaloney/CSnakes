@@ -143,7 +143,7 @@ public class GeneratedSignatureTests
 #elif NET10_0
             .WithReferences(Net100.References.All)
 #else
-#error Unsupported .NET tareget
+#error Unsupported .NET target
 #endif
             .AddReferences(MetadataReference.CreateFromFile(typeof(IPythonEnvironmentBuilder).Assembly.Location))
             .AddReferences(MetadataReference.CreateFromFile(typeof(ILogger<>).Assembly.Location))

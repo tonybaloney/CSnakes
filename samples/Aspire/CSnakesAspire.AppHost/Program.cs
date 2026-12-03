@@ -4,11 +4,11 @@ var pg = builder.AddPostgres("postgres")
     .WithPgAdmin()
     .AddDatabase("weather");
 
-var apiService = builder.AddProject<Projects.CSnakesAspire_ApiService>("apiservice")
+var apiService = builder.AddDotnetProject("apiservice", "../CSnakesAspire.ApiService/CSnakesAspire.ApiService.csproj")
     .WithReference(pg)
     .WaitFor(pg);
 
-builder.AddProject<Projects.CSnakesAspire_Web>("webfrontend")
+builder.AddDotnetProject("webfrontend", "../CSnakesAspire.Web/CSnakesAspire.Web.csproj")
     .WithExternalHttpEndpoints()
     .WithReference(apiService)
     .WaitFor(apiService);

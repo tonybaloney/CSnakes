@@ -68,7 +68,7 @@ Here's a complete example of a CSnakes project configured for Native AOT:
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PublishAot>true</PublishAot>
@@ -241,13 +241,13 @@ builder.Services
 
 ```dockerfile
 # Dockerfile for AOT + Python
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS base
 WORKDIR /app
 
 # Install Python
 RUN apt-get update && apt-get install -y python3 python3-pip
 
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # Copy project files
@@ -322,8 +322,8 @@ While memory usage may be reduced, the resulting executable may be larger due to
 
 ```bash
 # Compare sizes
-ls -la bin/Release/net8.0/AOTConsoleApp.dll           # ~50KB
-ls -la bin/Release/net8.0/win-x64/publish/AOTConsoleApp.exe  # ~15-30MB
+ls -la bin/Release/net11.0/AOTConsoleApp.dll           # ~50KB
+ls -la bin/Release/net11.0/win-x64/publish/AOTConsoleApp.exe  # ~15-30MB
 ```
 
 ## Sample Project
@@ -344,7 +344,7 @@ dotnet run
 dotnet publish -c Release -r win-x64
 
 # Run the AOT executable
-./bin/Release/net8.0/win-x64/publish/AOTConsoleApp.exe
+./bin/Release/net11.0/win-x64/publish/AOTConsoleApp.exe
 ```
 
 ## Best Practices for AOT

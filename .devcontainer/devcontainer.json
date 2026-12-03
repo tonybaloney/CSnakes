@@ -3,8 +3,12 @@
 {
 	"name": "CSnakes",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/dotnet/sdk:10.0.103-noble",
+	"image": "mcr.microsoft.com/dotnet/sdk:11.0.100-resolute",
 	"features": {
+		"ghcr.io/devcontainers/features/dotnet:2": {
+			"version": "none",
+			"dotnetRuntimeVersions": "10.0"
+		},
 		"ghcr.io/devcontainers/features/python:1": {
 			"installTools": true,
 			"enableShared": true,

@@ -75,7 +75,7 @@ To setup a C# project for CSnakes, you need to:
 
 ### Requirements
 
-- .NET 8, 9, or 10
+- .NET 10 or 11
 - Python 3.9-3.14
 - Windows, macOS, or Linux
 

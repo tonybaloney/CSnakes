@@ -4,10 +4,7 @@ using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices.Marshalling;
-
-#if NET9_0_OR_GREATER
 using System.Numerics.Tensors;
-#endif
 
 namespace CSnakes.Runtime.Python;
 internal sealed class PyBuffer : IPyBuffer
@@ -291,7 +288,7 @@ internal sealed class PyBuffer : IPyBuffer
     }
 
     #region Tensors
-#if NET9_0_OR_GREATER
+
     private unsafe TensorSpan<T> AsTensorSpanInternal<T>() where T : unmanaged
     {
         if (IsReadOnly)
@@ -335,6 +332,5 @@ internal sealed class PyBuffer : IPyBuffer
     public TensorSpan<T> AsTensorSpan<T>() where T : unmanaged => AsTensorSpanInternal<T>();
     public ReadOnlyTensorSpan<T> AsReadOnlyTensorSpan<T>() where T : unmanaged => AsReadOnlyTensorSpanInternal<T>();
 
-#endif
     #endregion
 }

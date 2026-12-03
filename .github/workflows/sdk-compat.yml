@@ -28,7 +28,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Pack NuGet packages
         run: dotnet pack --tl:off -c Release -p:VersionSuffix='alpha.${{ github.run_number }}' -bl:pack.binlog src
@@ -51,9 +51,8 @@ jobs:
     strategy:
       matrix:
         dotnet-version:
-        - "8.0.x"
-        - "9.0.x"
-        - "10.0.x"
+          - "10.0.x"
+          - "11.0.x"
       fail-fast: false
     runs-on: ubuntu-latest
 

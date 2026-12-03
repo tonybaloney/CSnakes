@@ -1,10 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <TargetFrameworks>net10.0</TargetFrameworks>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-
-    <!-- Tensor<T> and related APIs in System.Numerics.Tensors are experimental in .NET 9 -->
-    <NoWarn>$(NoWarn);SYSLIB5001</NoWarn>
     <!-- Suppress warnings related to use of own experimental API -->
     <NoWarn>$(NoWarn);PRTEXP001;PRTEXP002;PRTEXP003</NoWarn>
     <EmbedPythonSources>true</EmbedPythonSources>
@@ -26,7 +24,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="System.Numerics.Tensors" Condition="'$(TargetFramework)' == 'net9.0' OR '$(TargetFramework)' == 'net10.0'" />
+    <PackageReference Include="System.Numerics.Tensors" />
     <PackageReference Include="ZstdSharp.Port" />
   </ItemGroup>
 
@@ -61,6 +59,6 @@
 
   <Import Project="Packaging.targets" />
   <Import Project="TextTemplates.targets" />
-  <Import Project="..\CSnakes.SourceGeneration\NuGet\buildTransitive\net8.0\CSnakes.SourceGeneration.targets" />
+  <Import Project="..\CSnakes.SourceGeneration\NuGet\buildTransitive\net10.0\CSnakes.SourceGeneration.targets" />
 
 </Project>

@@ -1,7 +1,5 @@
 using CommunityToolkit.HighPerformance;
-#if NET9_0_OR_GREATER
 using System.Numerics.Tensors;
-#endif
 
 namespace CSnakes.Runtime.Python;
 public static class PyBufferExtensions
@@ -82,7 +80,7 @@ public static class PyBufferExtensions
     #endregion
 
     #region AsTensorSpan
-#if NET9_0_OR_GREATER
+
     public static TensorSpan<bool> AsBoolTensorSpan(this IPyBuffer buffer) => buffer.AsTensorSpan<bool>();
     public static TensorSpan<byte> AsByteTensorSpan(this IPyBuffer buffer) => buffer.AsTensorSpan<byte>();
     public static TensorSpan<sbyte> AsSByteTensorSpan(this IPyBuffer buffer) => buffer.AsTensorSpan<sbyte>();
@@ -112,6 +110,6 @@ public static class PyBufferExtensions
     public static ReadOnlyTensorSpan<double> AsDoubleReadOnlyTensorSpan(this IPyBuffer buffer) => buffer.AsReadOnlyTensorSpan<double>();
     public static ReadOnlyTensorSpan<nint> AsIntPtrReadOnlyTensorSpan(this IPyBuffer buffer) => buffer.AsReadOnlyTensorSpan<nint>();
     public static ReadOnlyTensorSpan<nuint> AsUIntPtrReadOnlyTensorSpan(this IPyBuffer buffer) => buffer.AsReadOnlyTensorSpan<nuint>();
-#endif
+
     #endregion
 }

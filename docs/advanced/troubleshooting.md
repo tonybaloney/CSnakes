@@ -584,7 +584,7 @@ Console.WriteLine($"Result: {result}");
 - Use [CSnakes.Stage](../user-guide/deployment.md)
 
 ```dockerfile
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 RUN apt-get update && apt-get install -y python3 python3-pip
 COPY requirements.txt ./
 RUN pip3 install -r requirements.txt

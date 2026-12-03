@@ -30,10 +30,10 @@ By participating in this project, you agree to abide by our Code of Conduct. We 
 
 Before contributing, ensure you have:
 
-- **.NET 8.0 and 9.0 SDK**
+- **.NET 11 SDK** and **.NET 10 runtime** (for multi-targeted tests)
 - **Python 3.10+** installed
 - **Git** for version control
-- **Visual Studio 2022** or **VS Code** (recommended IDEs)
+- **Visual Studio** or **VS Code** (recommended IDEs) with .NET 11 support
 
 ### First-time Setup
 

@@ -481,14 +481,6 @@ public partial class PyObject : SafeHandle, ICloneable
         }
     }
 
-#if !NET10_0_OR_GREATER
-    [InlineArray(16)]
-    private struct InlineArray16<T>
-    {
-        private T t;
-    }
-#endif
-
     /// <summary>
     /// Calls the object with the given arguments and returns the result.
     /// </summary>

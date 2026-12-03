@@ -1,10 +1,3 @@
-#if NET9_0_OR_GREATER
-// https://learn.microsoft.com/dotnet/csharp/language-reference/statements/lock#guidelines
-global using Lock = System.Threading.Lock;
-#else
-global using Lock = object;
-#endif
-
 using CSnakes.Runtime.CPython;
 using CSnakes.Runtime.EnvironmentManagement;
 using CSnakes.Runtime.Locators;

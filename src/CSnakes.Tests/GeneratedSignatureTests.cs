@@ -136,12 +136,10 @@ public class GeneratedSignatureTests
         string compiledCode = PythonStaticGenerator.FormatClassFromMethods("Python.Generated.Tests", "TestClass", methods, "test", functions, sourceText);
         var tree = CSharpSyntaxTree.ParseText(compiledCode, cancellationToken: TestContext.Current.CancellationToken);
         var compilation = CSharpCompilation.Create("HelloWorld", options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary))
-#if NET8_0
-            .WithReferenceAssemblies(ReferenceAssemblyKind.Net80)
-#elif NET9_0
-            .WithReferences(Net90.References.All)
-#elif NET10_0
+#if NET10_0
             .WithReferences(Net100.References.All)
+#elif NET11_0
+            .WithReferences(Net110.References.All)
 #else
 #error Unsupported .NET target
 #endif

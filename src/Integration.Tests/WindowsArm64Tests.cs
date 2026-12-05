@@ -11,35 +11,21 @@ namespace Integration.Tests;
 /// </summary>
 public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : IntegrationTestBase(fixture)
 {
-    [Fact]
+    const string NotWindowsArm64SkipReason = "Platform is other than Windows ARM64";
+
+    public static bool IsWindowsArm64 =>
+        RuntimeInformation.IsOSPlatform(OSPlatform.Windows) && RuntimeInformation.ProcessArchitecture == Architecture.Arm64;
+
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanDetectWindowsArm64Architecture()
     {
-        // This test will only be meaningful when running on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-        {
-            return; // Skip test on non-Windows platforms
-        }
-
-        if (RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return; // Skip test on non-Arm64 platforms
-        }
-
-        // If we reach this point, we're on Windows Arm64 and the environment should work
         Assert.Equal(Architecture.Arm64, RuntimeInformation.ProcessArchitecture);
         Assert.True(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanRunBasicPythonCodeOnWindowsArm64()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return; // Skip test on non-Windows Arm64 platforms
-        }
-
         // Test basic Python functionality - get machine architecture
         var testModule = Env.TestWindowsArm64();
         var machineStr = testModule.GetMachineArchitecture();
@@ -50,20 +36,13 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal(4, result);
     }
 
-    [Theory]
+    [Theory(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     [InlineData("3.11")]
     [InlineData("3.12")]
     [InlineData("3.13")]
     [InlineData("3.14")]
     public void WindowsArm64SupportedPythonVersionsWork(string pythonVersion)
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return; // Skip test on non-Windows Arm64 platforms
-        }
-
         // Skip if the current test environment doesn't match the test version
         var envVersion = Environment.GetEnvironmentVariable("PYTHON_VERSION") ?? "3.12";
         if (!envVersion.StartsWith(pythonVersion))
@@ -89,16 +68,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal("Windows Arm64 Python is working!", result);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanImportNativeExtensionsOnWindowsArm64()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return; // Skip test on non-Windows Arm64 platforms
-        }
-
         // Test that we can import modules that typically have native extensions
         var testModule = Env.TestWindowsArm64();
 
@@ -115,16 +87,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.NotNull(datetimeResult);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanVerifyPythonLibraryPath()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return; // Skip test on non-Windows Arm64 platforms
-        }
-
         // Test that we can get information about the Python installation
         var testModule = Env.TestWindowsArm64();
         var platform = testModule.GetPlatformInfo();
@@ -136,16 +101,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.NotEmpty(executable);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestNativeCryptographyModules()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         // Test hashlib with various algorithms that may have native implementations
         var testModule = Env.TestWindowsArm64();
         var md5Result = testModule.TestMd5Hash();
@@ -164,16 +122,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(sslContext);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestNumericAndMathModules()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         // Test math module with floating point operations that may differ on Arm64
         var testModule = Env.TestWindowsArm64();
         var mathResult = testModule.TestMathSqrt();
@@ -193,16 +144,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal(0x12, structTest[3]);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestBasicPlatformDetection()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         // Test basic platform detection
         var testModule = Env.TestWindowsArm64();
         var machine = testModule.GetMachineArchitecture();
@@ -225,16 +169,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(maxsize > 2147483647); // Greater than 32-bit max
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestBasicSubprocessOperations()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         // Test subprocess execution (common issue with cross-compiled binaries)
         var testModule = Env.TestWindowsArm64();
         var echoResult = testModule.TestSubprocessEcho();
@@ -248,16 +185,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal(";", pathSep); // Windows path separator
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestBasicMemoryOperations()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         // Test ctypes (critical for native interop)
         // Verify 64-bit pointers on Arm64
         var testModule = Env.TestWindowsArm64();
@@ -272,16 +202,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal(4, floatItemsize); // 32-bit floats
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestBasicUnicodeProcessing()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         // Test Unicode handling (critical for international applications)
         var testString = "Hello 世界 🌍 Ñoño";
         var testModule = Env.TestWindowsArm64();
@@ -293,16 +216,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal(3, regexTest);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestBasicEdgeCases()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         // Test that we can handle large integers (bigint implementation)
         var testModule = Env.TestWindowsArm64();
         var bigIntTest = testModule.TestBigInteger();
@@ -321,16 +237,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal(3, counterL);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestBasicIOOperations()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         // Test io module operations
         var testModule = Env.TestWindowsArm64();
         var stringIOTest = testModule.TestStringIo();
@@ -340,16 +249,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal("test bytes", bytesIOTest);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64SpecificWorkarounds()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         // Test modules that might not have Arm64 wheels - but should be available as built-ins
         var testModule = Env.TestWindowsArm64();
         var moduleCount = testModule.CountAvailableModules();
@@ -372,16 +274,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(platformDetect);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64CpuFeatures()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var cpuFeatures = testModule.TestArm64CpuFeatures();
 
@@ -391,16 +286,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.NotEmpty(cpuFeatures["processor"].As<string>());
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64MemoryAlignment()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var alignments = testModule.TestMemoryAlignmentArm64();
 
@@ -413,16 +301,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal(8, alignments["double"]); // double is 8 bytes
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64SimdAvailability()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var simdAvailable = testModule.TestArm64SimdAvailability();
 
@@ -430,16 +311,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(simdAvailable);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64ProcessInformation()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var processInfo = testModule.TestArm64ProcessInformation();
 
@@ -451,16 +325,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(processInfo["maxsize"].As<long>() > 2147483647); // 64-bit
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64ThreadingPerformance()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var threadingResults = testModule.TestArm64ThreadingPerformance();
 
@@ -469,16 +336,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.Equal(4000, threadingResults["final_counter"]); // 4 threads * 1000 increments
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64MultiprocessingSupport()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var multiprocessingWorks = testModule.TestArm64MultiprocessingSupport();
 
@@ -486,16 +346,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(multiprocessingWorks);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64FileSystemPerformance()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var fsResults = testModule.TestArm64FileSystemPerformance();
 
@@ -504,16 +357,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(fsResults["total_bytes_read"] > 0);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64NetworkStack()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var networkResults = testModule.TestArm64NetworkStack();
 
@@ -522,16 +368,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(networkResults["supported_families"].As<int>() >= 1); // At least IPv4
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64GarbageCollection()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var gcResults = testModule.TestArm64GarbageCollection();
 
@@ -541,16 +380,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(gcResults["object_cleanup_time"].As<double>() >= 0);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64UuidGeneration()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var uuidResults = testModule.TestArm64UuidGeneration();
 
@@ -560,16 +392,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(uuidResults["uuid_types_count"].As<int>() >= 2); // At least uuid1 and uuid4
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64ExceptionHandling()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var exceptionResults = testModule.TestArm64ExceptionHandling();
 
@@ -578,16 +403,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(exceptionResults["deep_stack_exception"]);
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64WarningSystem()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var warningResults = testModule.TestArm64WarningSystem();
 
@@ -595,16 +413,9 @@ public sealed class WindowsArm64Tests(PythonEnvironmentFixture fixture) : Integr
         Assert.True(warningResults["warning_filter_works"].As<bool>());
     }
 
-    [Fact]
+    [Fact(Skip = NotWindowsArm64SkipReason, SkipUnless = nameof(IsWindowsArm64))]
     public void CanTestArm64MemoryUsagePatterns()
     {
-        // Skip if not on Windows Arm64
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
-            RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            return;
-        }
-
         var testModule = Env.TestWindowsArm64();
         var memoryResults = testModule.TestArm64MemoryUsagePatterns();
 

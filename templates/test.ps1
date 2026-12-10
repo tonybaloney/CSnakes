@@ -35,6 +35,10 @@ already restored.
 Skips building the generated projects after template verification.
 Useful for faster execution when only template generation needs to be tested.
 
+.PARAMETER VersionSuffix
+Specifies a version suffix (e.g. 'alpha.42') to apply to the package version
+when packing the templates package.
+
 .INPUTS
 None. This script does not accept pipeline input.
 
@@ -48,7 +52,8 @@ param (
     [string]$OutputDirectory = 'tmp',
     [switch]$KeepOutput = $false,
     [switch]$NoRestore = $false,
-    [switch]$NoBuild = $false
+    [switch]$NoBuild = $false,
+    [string]$VersionSuffix
 )
 
 $ErrorActionPreference = 'Stop'
@@ -68,14 +73,19 @@ try
     }
 
     Write-Verbose "Building and packing."
+    $versionArgs = @()
+    if ($versionSuffix) {
+        $versionArgs += "-p:VersionSuffix=$versionSuffix"
+    }
+
     $packArgs = @()
     if ($noRestore) {
         $packArgs += '--no-restore'
     }
-    dotnet pack @packArgs
+    dotnet pack @packArgs @versionArgs
 
     $properties = (
-        dotnet msbuild src\CSnakes.Templates.csproj -getProperty:PackageId,PackageVersion,PackageOutputPath
+        dotnet msbuild src\CSnakes.Templates.csproj -getProperty:PackageId,PackageVersion,PackageOutputPath @versionArgs
         | ConvertFrom-Json
         | Select-Object -ExpandProperty Properties
     )

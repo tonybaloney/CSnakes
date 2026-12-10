@@ -33,4 +33,13 @@ jobs:
         run: dotnet tool restore
 
       - name: Test templates
-        run: dotnet tool run pwsh -NoProfile -File test.ps1 -NoDiffTool
+        run: >-
+          dotnet tool run pwsh -NoProfile -File test.ps1 -NoDiffTool
+          -VersionSuffix '${{ github.event_name == 'push' && 'beta' || 'alpha' }}.${{ github.run_number }}'
+
+      - name: Upload template package
+        uses: actions/upload-artifact@v6
+        with:
+          name: templates-package
+          path: templates/dist/*.nupkg
+          if-no-files-found: error

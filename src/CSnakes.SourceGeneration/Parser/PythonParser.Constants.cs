@@ -43,28 +43,28 @@ public static partial class PythonParser
     public static TextParser<Unit> DoubleQuotedStringConstantToken { get; } =
         from prefix in Character.In(pythonStringPrefixes).OptionalOrDefault() // TODO: support raw literals
         from open in Character.EqualTo('"')
-        from chars in Character.ExceptIn('"').Many()
+        from chars in Character.EqualTo('\\').IgnoreThen(Character.AnyChar).Or(Character.ExceptIn('"', '\\')).Many()
         from close in Character.EqualTo('"')
         select Unit.Value;
 
     public static TextParser<Unit> SingleQuotedStringConstantToken { get; } =
         from prefix in Character.In(pythonStringPrefixes).OptionalOrDefault()
         from open in Character.EqualTo('\'')
-        from chars in Character.ExceptIn('\'').Many()
+        from chars in Character.EqualTo('\\').IgnoreThen(Character.AnyChar).Or(Character.ExceptIn('\'', '\\')).Many()
         from close in Character.EqualTo('\'')
         select Unit.Value;
 
     public static TextParser<Unit> DoubleQuotedByteStringConstantToken { get; } =
         from prefix in Character.In(pythonByteStringPrefixes) // TODO: support raw literals
         from open in Character.EqualTo('"')
-        from chars in Character.ExceptIn('"').Many()
+        from chars in Character.EqualTo('\\').IgnoreThen(Character.AnyChar).Or(Character.ExceptIn('"', '\\')).Many()
         from close in Character.EqualTo('"')
         select Unit.Value;
 
     public static TextParser<Unit> SingleQuotedByteStringConstantToken { get; } =
         from prefix in Character.In(pythonByteStringPrefixes)
         from open in Character.EqualTo('\'')
-        from chars in Character.ExceptIn('\'').Many()
+        from chars in Character.EqualTo('\\').IgnoreThen(Character.AnyChar).Or(Character.ExceptIn('\'', '\\')).Many()
         from close in Character.EqualTo('\'')
         select Unit.Value;
 
@@ -149,53 +149,105 @@ public static partial class PythonParser
 
     static class ConstantParsers
     {
-        private static readonly TextParser<char> escapeString = Character.EqualTo('\\')
-                            .IgnoreThen(
-                                Character.EqualTo('\\')
-                                .Or(Character.EqualTo('"'))
-                                .Named("escape sequence"));
+        private static readonly TextParser<char> octalDigit = Character.In('0', '1', '2', '3', '4', '5', '6', '7');
 
-        private static readonly TextParser<char> singleQuoteEscapeString = Character.EqualTo('\\')
-                            .IgnoreThen(
-                                Character.EqualTo('\\')
-                                .Or(Character.EqualTo('"'))
-                                .Named("escape sequence"));
+        private static readonly TextParser<string> octalEscape =
+            from d1 in octalDigit
+            from d2 in octalDigit.Optional()
+            from d3 in d2.HasValue ? octalDigit.Optional() : Parse.Return<char?>(null)
+            select ((char)Convert.ToInt32($"{d1}{d2}{d3}", 8)).ToString();
+
+        private static readonly TextParser<string> simpleEscape =
+            Character.In('\\', '\'', '"', 'a', 'b', 'f', 'n', 'r', 't', 'v')
+            .Select(c => c switch
+            {
+                'a' => "\a",
+                'b' => "\b",
+                'f' => "\f",
+                'n' => "\n",
+                'r' => "\r",
+                't' => "\t",
+                'v' => "\v",
+                _ => c.ToString(),
+            });
+
+        // Python keeps unrecognised escape sequences as written (e.g. "\d" or "\u" in a byte string).
+        private static readonly TextParser<string> unrecognisedEscape =
+            Character.AnyChar.Select(c => "\\" + c);
+
+        private static TextParser<string> HexEscape(char marker, int digits) =>
+            Character.EqualTo(marker)
+            .IgnoreThen(HexDigits(digits))
+            .Select(hex => char.ConvertFromUtf32(Convert.ToInt32(hex, 16)));
+
+        private static TextParser<string> HexDigits(int count)
+        {
+            var parser = Parse.Return(string.Empty);
+            for (var i = 0; i < count; i++)
+            {
+                var previous = parser;
+                parser = from text in previous
+                         from digit in Character.HexDigit
+                         select text + digit;
+            }
+            return parser;
+        }
+
+        private static readonly TextParser<string> stringEscape =
+            Character.EqualTo('\\').IgnoreThen(
+                simpleEscape
+                .Or(octalEscape)
+                .Or(HexEscape('x', 2))
+                .Or(HexEscape('u', 4))
+                .Or(HexEscape('U', 8))
+                .Or(unrecognisedEscape)
+                .Named("escape sequence"));
+
+        private static readonly TextParser<string> byteStringEscape =
+            Character.EqualTo('\\').IgnoreThen(
+                simpleEscape
+                .Or(octalEscape)
+                .Or(HexEscape('x', 2))
+                .Or(unrecognisedEscape)
+                .Named("escape sequence"));
+
+        private static TextParser<string> Content(char quote, TextParser<string> escape) =>
+            Character.ExceptIn(quote, '\\').Select(c => c.ToString())
+            .Or(escape)
+            .Many()
+            .Select(parts => string.Concat(parts));
+
+        private static TextParser<string> ByteContent(char quote) =>
+            Content(quote, byteStringEscape)
+            .Where(value => value.All(c => c < 128), "ASCII byte string");
 
         public static TextParser<PythonConstant.String> DoubleQuotedString { get; } =
             from prefix in Character.In(pythonStringPrefixes).Optional() // TODO : support raw literals
             from open in Character.EqualTo('"')
-            from chars in Character.ExceptIn('"', '\\')
-                .Or(escapeString)
-                .Many()
+            from value in Content('"', stringEscape)
             from close in Character.EqualTo('"')
-            select new PythonConstant.String(new string(chars));
+            select new PythonConstant.String(value);
 
         public static TextParser<PythonConstant.ByteString> DoubleQuotedByteString { get; } =
             from prefix in Character.In(pythonByteStringPrefixes) // TODO : support raw literals
             from open in Character.EqualTo('"')
-            from chars in Character.ExceptIn('"', '\\')
-                .Or(escapeString)
-                .Many()
+            from value in ByteContent('"')
             from close in Character.EqualTo('"')
-            select new PythonConstant.ByteString(new string(chars));
+            select new PythonConstant.ByteString(value);
 
         public static TextParser<PythonConstant.String> SingleQuotedString { get; } =
             from prefix in Character.In(pythonStringPrefixes).Optional() // TODO : support raw literals
             from open in Character.EqualTo('\'')
-            from chars in Character.ExceptIn('\'', '\\')
-                .Or(singleQuoteEscapeString)
-                .Many()
+            from value in Content('\'', stringEscape)
             from close in Character.EqualTo('\'')
-            select new PythonConstant.String(new string(chars));
+            select new PythonConstant.String(value);
 
         public static TextParser<PythonConstant.ByteString> SingleQuotedByteString { get; } =
             from prefix in Character.In(pythonByteStringPrefixes) // TODO : support raw literals
             from open in Character.EqualTo('\'')
-            from chars in Character.ExceptIn('\'', '\\')
-                .Or(singleQuoteEscapeString)
-                .Many()
+            from value in ByteContent('\'')
             from close in Character.EqualTo('\'')
-            select new PythonConstant.ByteString(new string(chars));
+            select new PythonConstant.ByteString(value);
     }
 }
 

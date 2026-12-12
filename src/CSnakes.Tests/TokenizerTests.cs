@@ -62,6 +62,9 @@ public class TokenizerTests
     [InlineData("\"hello\"", PythonToken.DoubleQuotedString)]
     [InlineData("u\"hello\"", PythonToken.DoubleQuotedString)]
     [InlineData("b\"hello\"", PythonToken.DoubleQuotedByteString)]
+    [InlineData("'it\\'s'", PythonToken.SingleQuotedString)]
+    [InlineData("\"say \\\"hi\\\"\"", PythonToken.DoubleQuotedString)]
+    [InlineData("b\" \\t\\x0b\"", PythonToken.DoubleQuotedByteString)]
     [InlineData("True", PythonToken.True)]
     [InlineData("False", PythonToken.False)]
     [InlineData("None", PythonToken.None)]
@@ -182,6 +185,35 @@ public class TokenizerTests
         var param = result.Value;
         var constant = Assert.IsType<PythonConstant.String>(param.DefaultValue);
         Assert.Equal("hello", constant.Value);
+    }
+
+    [Theory]
+    [InlineData("ws: str = \" \\t\"", " \t")]
+    [InlineData("a = 'it\\'s'", "it's")]
+    [InlineData("a = \"say \\\"hi\\\"\"", "say \"hi\"")]
+    [InlineData("a = '\\a\\b\\f\\n\\r\\t\\v'", "\a\b\f\n\r\t\v")]
+    [InlineData("a = \"\\x41\\101\\0\\u00e9\\U0001F600\"", "AA\0\u00e9\U0001F600")]
+    [InlineData("a = \"\\\\d+\"", "\\d+")]
+    [InlineData("a = \"\\d\"", "\\d")]
+    public void ParseFunctionParameterDefaultStringWithEscapeSequences(string code, string expected)
+    {
+        var tokens = PythonTokenizer.Instance.Tokenize(code);
+        var result = PythonParser.OptionalPythonParameterParser.TryParse(tokens);
+        Assert.True(result.HasValue);
+        var constant = Assert.IsType<PythonConstant.String>(result.Value.DefaultValue);
+        Assert.Equal(expected, constant.Value);
+    }
+
+    [Theory]
+    [InlineData("ignorechars: bytes = b\" \\t\\n\\r\\x0b\"", " \t\n\r\v")]
+    [InlineData("a: bytes = b'\\'\\u00e9'", "'\\u00e9")]
+    public void ParseFunctionParameterDefaultByteStringWithEscapeSequences(string code, string expected)
+    {
+        var tokens = PythonTokenizer.Instance.Tokenize(code);
+        var result = PythonParser.OptionalPythonParameterParser.TryParse(tokens);
+        Assert.True(result.HasValue);
+        var constant = Assert.IsType<PythonConstant.ByteString>(result.Value.DefaultValue);
+        Assert.Equal(expected, constant.Value);
     }
 
     [Fact]

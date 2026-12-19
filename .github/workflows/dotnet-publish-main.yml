@@ -7,13 +7,26 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "src/**"
+      - "src/CSnakes.Runtime/**"
+      - "src/CSnakes.SourceGeneration/**"
+      - "src/CSnakes.Stage/**"
+      - "src/Directory.Build.*"
+      - "src/Directory.Packages.props"
+      - "src/Packaging.*"
+      - "README.md"
+      - "LICENSE"
+      - "docs/res/icon_black.png"
 
 env:
   DOTNET_CONFIGURATION: Release
 
 jobs:
   publish-github-packages:
+    if: >-
+      ${{
+        !contains(github.event.head_commit.message, '[publish skip]') &&
+        !contains(github.event.head_commit.message, '[skip publish]')
+      }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -1,3 +1,6 @@
 {
-    "dotnet.defaultSolution": "src/CSnakes.slnx"
+    "dotnet.defaultSolution": "src/CSnakes.slnx",
+    "python.analysis.exclude": [
+        "src/StdLib.Tests/**"
+    ]
 }

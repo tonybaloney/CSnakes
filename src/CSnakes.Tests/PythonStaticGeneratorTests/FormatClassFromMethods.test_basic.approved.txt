@@ -25,7 +25,7 @@ static partial class TestClassExtensions
 {
     private static ITestClass? instance;
 
-    private static ReadOnlySpan<byte> HotReloadHash => "cdff078c9923ffcfa1332534221f796b"u8;
+    private static ReadOnlySpan<byte> HotReloadHash => "fbfed0e92887294ff218be4a925e8325"u8;
 
     public static ITestClass TestClass(this IPythonEnvironment env)
     {
@@ -441,7 +441,9 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>test_var_tuple_result</c>:
     /// <code><![CDATA[
-    /// def test_var_tuple_result(ints: list[int], strs: list[str]) -> tuple[tuple[int, str], ...]: ...
+    /// def test_var_tuple_result(
+    ///     ints: list[int], strs: list[str]
+    /// ) -> tuple[tuple[int, str], ...]: ...
     /// ]]></code>
     /// </summary>
     ImmutableArray<(long, string)> TestVarTupleResult(IReadOnlyList<long> ints, IReadOnlyList<string> strs);

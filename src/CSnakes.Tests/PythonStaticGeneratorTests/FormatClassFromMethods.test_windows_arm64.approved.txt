@@ -25,7 +25,7 @@ static partial class TestClassExtensions
 {
     private static ITestClass? instance;
 
-    private static ReadOnlySpan<byte> HotReloadHash => "9920f8241a33922da80cab1a15af28ac"u8;
+    private static ReadOnlySpan<byte> HotReloadHash => "e87f6484217f155977079a612685354f"u8;
 
     public static ITestClass TestClass(this IPythonEnvironment env)
     {

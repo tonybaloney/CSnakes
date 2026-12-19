@@ -25,7 +25,7 @@ static partial class TestClassExtensions
 {
     private static ITestClass? instance;
 
-    private static ReadOnlySpan<byte> HotReloadHash => "91cffef6971bf92c2bc792b335702f6c"u8;
+    private static ReadOnlySpan<byte> HotReloadHash => "51e2e45b54fdaa20d8abe03ca5569175"u8;
 
     public static ITestClass TestClass(this IPythonEnvironment env)
     {
@@ -127,7 +127,7 @@ partial interface ITestClass : IReloadableModuleImport
     /// <summary>
     /// Invokes the Python function <c>test_attrs_function</c>:
     /// <code><![CDATA[
-    /// def test_attrs_function()-> bool: ...
+    /// def test_attrs_function() -> bool: ...
     /// ]]></code>
     /// </summary>
     bool TestAttrsFunction();

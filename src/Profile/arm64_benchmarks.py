@@ -89,8 +89,8 @@ def complex_object_manipulation() -> int:
             "metadata": {
                 "architecture": "Arm64",
                 "framework": "CSnakes",
-                "timestamp": datetime.datetime.utcnow().timestamp()
-            }
+                "timestamp": datetime.datetime.utcnow().timestamp(),
+            },
         }
     return len(data_dict)
 
@@ -117,12 +117,12 @@ def arm64_native_performance() -> str:
     for i in range(1000):
         # Math operations that might benefit from Arm64 optimizations
         x = i * 3.14159
-        y = x ** 2.5
+        y = x**2.5
         z = y / 1.618
         final = int(z) % 1000
     end = time.perf_counter()
 
-    return f"arm64-perf-{end-start:.6f}-{final}"
+    return f"arm64-perf-{end - start:.6f}-{final}"
 
 
 def runtime_architecture_detection() -> str:

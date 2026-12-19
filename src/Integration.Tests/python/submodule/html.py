@@ -2,5 +2,5 @@
 
 # should be imported as submodule.html
 
-def html_function():
-    ...
+
+def html_function(): ...

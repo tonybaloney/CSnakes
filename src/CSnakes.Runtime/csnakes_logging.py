@@ -32,7 +32,9 @@ class _Handler(logging.Handler):
                     pass
         return False  # all attempts to put failed
 
-    def get_records(self) -> Generator[tuple[int, int, str, Union[tuple[Any, Any, Any], None]]]:
+    def get_records(
+        self,
+    ) -> Generator[tuple[int, int, str, Union[tuple[Any, Any, Any], None]]]:
         while True:
             record = self.queue.get()
             self.queue.task_done()

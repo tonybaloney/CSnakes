@@ -18,9 +18,16 @@ public sealed class PythonEnvironmentFixture : RedistributablePythonEnvironmentF
 {
     public PythonEnvironmentFixture(RedistributablePythonSkuFixture skuFixture) :
         base(skuFixture, home: Path.Join(Environment.CurrentDirectory, "python"),
-             context => context.Environment
-                               .WithVirtualEnvironment(skuFixture.VirtualEnvironmentPath)
-                               .WithPipInstaller())
+             context =>
+             {
+                 _ = context.Environment
+                            .WithVirtualEnvironment(skuFixture.VirtualEnvironmentPath);
+                 // Registered before the pip installer so that the latter remains the
+                 // installer resolved by the tests.
+                 context.Environment.Services.AddSingleton<IPythonPackageInstaller>(
+                     new EditableInstallSimulator(skuFixture.VirtualEnvironmentPath));
+                 _ = context.Environment.WithPipInstaller();
+             })
     {
         Installer = Services.GetRequiredService<IPythonPackageInstaller>();
         VirtualEnvironmentPath = skuFixture.VirtualEnvironmentPath;

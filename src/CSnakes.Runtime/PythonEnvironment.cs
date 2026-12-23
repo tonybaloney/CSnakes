@@ -51,6 +51,7 @@ internal class PythonEnvironment : IPythonEnvironment
 
         string home = options.Home;
         string[] extraPaths = options.ExtraPaths;
+        string? sitePackagesPath = null;
 
         home = Path.GetFullPath(home);
         if (!Directory.Exists(home))
@@ -62,7 +63,8 @@ internal class PythonEnvironment : IPythonEnvironment
         if (environmentManager is not null)
         {
 
-            extraPaths = [.. options.ExtraPaths, environmentManager.GetExtraPackagePath(location!)];
+            sitePackagesPath = environmentManager.GetExtraPackagePath(location!);
+            extraPaths = [.. options.ExtraPaths, sitePackagesPath];
 
             environmentManager.EnsureEnvironment(location);
         }
@@ -89,6 +91,13 @@ internal class PythonEnvironment : IPythonEnvironment
             api.PythonPath = api.PythonPath + sep + string.Join(sep, extraPaths);
         }
         api.Initialize();
+
+        // Directories on PYTHONPATH do not have their .pth files processed, which
+        // editable installs depend on.
+        if (sitePackagesPath is not null)
+        {
+            CPythonAPI.AddSiteDirectory(sitePackagesPath);
+        }
 
         if (options.CaptureLogs)
         {

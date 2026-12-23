@@ -35,6 +35,21 @@ internal unsafe partial class CPythonAPI
         return PyObject.Create(PyImport_ExecCodeModuleObject(pyName, codeObject, pyPath, pyPath));
     }
 
+    /// <summary>
+    /// Call <c>site.addsitedir</c> so that the <c>.pth</c> files in the directory are processed.
+    /// </summary>
+    /// <param name="path">The site-packages directory</param>
+    internal static void AddSiteDirectory(string path)
+    {
+        using (GIL.Acquire())
+        {
+            using var site = Import("site");
+            using var addSiteDir = PyObject.Create(GetAttr(site, "addsitedir"));
+            using var pyPath = PyObject.From(path);
+            using var result = addSiteDir.Call(pyPath);
+        }
+    }
+
     internal static PyObject ReloadModule(PyObject module)
     {
         nint reloaded = PyImport_ReloadModule(module);
